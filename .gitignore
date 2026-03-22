@@ -1,0 +1,5 @@
+/.env
+/jsdom.json
+/pptr.json
+
+/node_modules/
