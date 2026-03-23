@@ -1,9 +1,6 @@
 import { JSDOM } from "npm:jsdom";
 import { readFileSync, writeFileSync } from "node:fs";
 
-// Disable SSL verification for development/testing if needed
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
-
 async function main() {
     // Load config
     let config;
@@ -15,10 +12,10 @@ async function main() {
         process.exit(1);
     }
 
-    const { startUrl, limit, errorPath, errorType } = config;
+    const { prefix, limit, errorPath, errorType } = config;
 
-    if (!startUrl) {
-        console.error('Missing startUrl in jsdom.json');
+    if (!prefix) {
+        console.error('Missing prefix in jsdom.json');
         process.exit(1);
     }
 
@@ -26,15 +23,15 @@ async function main() {
     const errors = [];
     const sourceMap = new Map();
 
-    const urlObj = new URL(startUrl);
+    const urlObj = new URL(prefix);
     const targetHost = urlObj.host;
 
-    console.log(`Starting crawl at: ${startUrl}`);
+    console.log(`Starting crawl at: ${prefix}`);
     console.log(`Target host: ${targetHost}`);
     console.log(`Limit: ${limit || 'None'}`);
     console.log(`Error path: ${errorPath || 'None'} (${errorType || 'N/A'})\n`);
 
-    const queue = [startUrl];
+    const queue = [prefix];
 
     while (queue.length > 0) {
         if (limit && visited.size >= limit) {
@@ -43,7 +40,7 @@ async function main() {
         }
 
         const currentUrl = queue.shift();
-        const u = new URL(currentUrl, startUrl);
+        const u = new URL(currentUrl, prefix);
         u.hash = '';
         const cleanUrl = u.href;
 
@@ -64,7 +61,7 @@ async function main() {
                 errors.push({
                     url: currentUrl,
                     status: response.status,
-                    foundOn: sourceMap.get(cleanUrl) || 'Start URL'
+                    foundOn: sourceMap.get(cleanUrl) || 'Prefix URL'
                 });
                 continue;
             }
@@ -107,7 +104,7 @@ async function main() {
             errors.push({
                 url: currentUrl,
                 error: err.message,
-                foundOn: sourceMap.get(cleanUrl) || 'Start URL'
+                foundOn: sourceMap.get(cleanUrl) || 'Prefix URL'
             });
         }
     }

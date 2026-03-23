@@ -1,5 +1,5 @@
 {
-	"startUrl": "https://example.com",
+	"prefix": "https://example.com",
 	"limit": 10,
 	"errorPath": "errors/example.html",
 	"errorType": "html"

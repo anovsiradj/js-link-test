@@ -1,12 +1,11 @@
 {
   "name": "@anovsiradj/link-test",
-  "version": "1.0.0",
-  "description": "",
-  "keywords": [],
+  "license": "MIT",
   "author": "anovsiradj <anov.siradj22@gmail.com> (https://rorirur.id/)",
-  "license": "proprietary",
   "type": "module",
   "dependencies": {
-    "jsdom": "^29.0.0"
-  }
+    "jsdom": "^29.0.1",
+    "puppeteer": "^24.40.0"
+  },
+  "devDependencies": {}
 }

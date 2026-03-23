@@ -1,7 +1,5 @@
 {
-  "allowScripts": [
-    "npm:puppeteer@24.39.1"
-  ],
+  "allowScripts": ["npm:puppeteer@24.39.1", "npm:puppeteer@24.40.0"],
   "tasks": {
     "jsdom": "deno run --env-file --allow-env --allow-sys --allow-net --allow-read --allow-write jsdom.js",
     "pptr": "deno run --env-file --allow-env --allow-sys --allow-net --allow-read --allow-write --allow-run pptr.js"
